@@ -9,7 +9,6 @@ public class Main {
         System.out.println("b: " + b.getTitle());
         Lesson empty = null;
         System.out.println(empty.getTitle());
-
     }
 }
 
