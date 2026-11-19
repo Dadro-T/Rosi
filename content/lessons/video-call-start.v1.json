@@ -1,0 +1,200 @@
+{
+    "schemaVersion": 1,
+    "id": "video-call-start",
+    "title": "Haz una videollamada",
+    "prerequisites": [
+        "open-an-app"
+    ],
+    "steps": [
+        {
+            "id": "pick-contact",
+            "instruction": "Busca a Julián en tus contactos y selecciónalo.",
+            "screen": {
+                "type": "Box",
+                "id": "contact-list",
+                "scroll": true,
+                "children": [
+                    {
+                        "type": "Text",
+                        "id": "title",
+                        "text": "Contactos",
+                        "style": "title"
+                    },
+                    {
+                        "type": "Box",
+                        "id": "row-andres",
+                        "children": [
+                            {
+                                "type": "Image",
+                                "id": "img-andres",
+                                "src": "avatar-andres",
+                                "shape": "circle"
+                            },
+                            {
+                                "type": "Text",
+                                "id": "name-andres",
+                                "text": "Andres"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "Box",
+                        "id": "row-camila",
+                        "children": [
+                            {
+                                "type": "Image",
+                                "id": "img-camila",
+                                "src": "avatar-camila",
+                                "shape": "circle"
+                            },
+                            {
+                                "type": "Text",
+                                "id": "name-camila",
+                                "text": "Camila"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "Box",
+                        "id": "row-david",
+                        "children": [
+                            {
+                                "type": "Image",
+                                "id": "img-david",
+                                "src": "avatar-david",
+                                "shape": "circle"
+                            },
+                            {
+                                "type": "Text",
+                                "id": "name-david",
+                                "text": "David"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "Box",
+                        "id": "row-julian",
+                        "children": [
+                            {
+                                "type": "Image",
+                                "id": "img-julian",
+                                "src": "avatar-julian",
+                                "shape": "circle"
+                            },
+                            {
+                                "type": "Text",
+                                "id": "name-julian",
+                                "text": "Julián"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "Box",
+                        "id": "row-sara",
+                        "children": [
+                            {
+                                "type": "Image",
+                                "id": "img-sara",
+                                "src": "avatar-sara",
+                                "shape": "circle"
+                            },
+                            {
+                                "type": "Text",
+                                "id": "name-sara",
+                                "text": "Sara"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "expect": {
+                "tap": "row-julain"
+            },
+            "hints": [
+                {
+                    "trigger": {
+                        "afterSeconds": 8,
+                        "afterWrongTaps": 1
+                    },
+                    "say": "Hay más personas abajo. Desliza el dedo hacia arriba."
+                },
+                {
+                    "trigger": {
+                        "afterSeconds": 16,
+                        "afterWrongTaps": 2
+                    },
+                    "highlight": "row-julian",
+                    "say": "Aquí está julián. Selecciónalo."
+                }
+            ],
+            "feedback": {
+                "default": "Esa no es la persona correcta. Busca a Julián."
+            }
+        },
+        {
+            "id": "select-btn-video",
+            "instruction": "Toca el botón de videollamada.",
+            "screen": {
+                "type": "Box",
+                "id": "contact-view",
+                "scroll": false,
+                "children": [
+                    {
+                        "type": "Image",
+                        "id": "img-julian",
+                        "src": "avatar-julian",
+                        "shape": "circle"
+                    },
+                    {
+                        "type": "Text",
+                        "id": "name-julian",
+                        "text": "Julián"
+                    },
+                    {
+                        "type": "Button",
+                        "id": "btn-message",
+                        "icon": "message"
+                    },
+                    {
+                        "type": "Button",
+                        "id": "btn-voice",
+                        "icon": "voice"
+                    },
+                    {
+                        "type": "Button",
+                        "id": "btn-video",
+                        "icon": "video"
+                    }
+                ]
+            },
+            "expect": {
+                "tap": "btn-video"
+            },
+            "hints": [
+                {
+                    "trigger": {
+                        "afterSeconds": 8,
+                        "afterWrongTaps": 1
+                    },
+                    "say": "Busca el botón que se ve como una cámara de grabar video."
+                },
+                {
+                    "trigger": {
+                        "afterSeconds": 16,
+                        "afterWrongTaps": 2
+                    },
+                    "highlight": "btn-video",
+                    "card": {
+                        "image": "icon-video",
+                        "text": "Busca un dibujo similar a éste"
+                    }
+                }
+            ],
+            "feedback": {
+                "btn-voice": "Ese es el botón de llamada de audio. Si lo presionas, Julián te escuchará pero no te podría ver. Busca el de la cámara",
+                "btn-message": "Ese es el botón para enviar mensajes escritos. Busca el de la cámara.",
+                "default": "Ese no es el botón. Busca el que se ve como una cámara."
+            }
+        }
+    ]
+}
