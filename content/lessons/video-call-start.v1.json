@@ -195,6 +195,76 @@
                 "btn-message": "Ese es el botón para enviar mensajes escritos. Busca el de la cámara.",
                 "default": "Ese no es el botón. Busca el que se ve como una cámara."
             }
+        },
+        {
+            "id": "wait-for-answer",
+            "instruction": "Está sonando. Espera a que Julián conteste.",
+            "screen": {
+                "type": "Box",
+                "id": "calling-view",
+                "scroll": false,
+                "children": [
+                    {
+                        "type": "Image",
+                        "id": "img-julian",
+                        "src": "avatar-julian",
+                        "shape": "circle"
+                    },
+                    {
+                        "type": "Text",
+                        "id": "status",
+                        "text": "Llamando a Julián…"
+                    },
+                    {
+                        "type": "Button",
+                        "id": "btn-hangup",
+                        "icon": "hangup",
+                        "style": "danger"
+                    }
+                ]
+            },
+            "expect": {
+                "waitSeconds": 3
+            },
+            "hints": [
+                {
+                    "trigger": {
+                        "afterWrongTaps": 1
+                    },
+                    "highlight": "status",
+                    "say": "No toques nada. Solo espera, ya casi contesta."
+                }
+            ],
+            "feedback": {
+                "btn-hangup": "Ese botón rojo cuelga la llamada. Tranqui, no pasa nada. Vamos otra vez: esta vez, solo espera."
+            }
+        },
+        {
+            "id": "call-connected",
+            "instruction": "¡Julián contestó! Ya lo puedes ver.",
+            "screen": {
+                "type": "Box",
+                "id": "call-view",
+                "scroll": false,
+                "children": [
+                    {
+                        "type": "Image",
+                        "id": "video-julian",
+                        "src": "video-julian"
+                    },
+                    {
+                        "type": "Image",
+                        "id": "self-view",
+                        "src": "self-placeholder",
+                        "size": "small"
+                    }
+                ]
+            },
+            "expect": {
+                "waitSeconds": 2
+            },
+            "hints": [],
+            "feedback": {}
         }
     ]
 }
