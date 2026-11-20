@@ -1,0 +1,84 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "lesson.schema.json",
+    "title": "Lesson",
+    "$defs": {
+        "Id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "Text": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "Text"
+                },
+                "id": {
+                    "$ref": "#/$defs/Id"
+                },
+                "text": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "style": {
+                    "enum": [
+                        "body",
+                        "title"
+                    ]
+                }
+            },
+            "required": [
+                "type",
+                "id",
+                "text"
+            ],
+            "additionalProperties": false
+        },
+        "Button": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "Button"
+                },
+                "id": {
+                    "$ref": "#/$defs/Id"
+                },
+                "icon": {
+                    "enum": [
+                        "message",
+                        "voice",
+                        "video",
+                        "hangup"
+                    ]
+                },
+                "label": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "style": {
+                    "enum": [
+                        "normal",
+                        "danger"
+                    ]
+                }
+            },
+            "required": [
+                "type",
+                "id"
+            ],
+            "anyOf": [
+                {
+                    "required": [
+                        "icon"
+                    ]
+                },
+                {
+                    "required": [
+                        "label"
+                    ]
+                }
+            ],
+            "additionalProperties": false
+        }
+    }
+}
