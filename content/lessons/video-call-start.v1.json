@@ -22,6 +22,7 @@
                     },
                     {
                         "type": "Box",
+                        "direction": "row",
                         "id": "row-andres",
                         "children": [
                             {
@@ -39,6 +40,7 @@
                     },
                     {
                         "type": "Box",
+                        "direction": "row",
                         "id": "row-camila",
                         "children": [
                             {
@@ -56,6 +58,7 @@
                     },
                     {
                         "type": "Box",
+                        "direction": "row",
                         "id": "row-david",
                         "children": [
                             {
@@ -73,6 +76,7 @@
                     },
                     {
                         "type": "Box",
+                        "direction": "row",
                         "id": "row-julian",
                         "children": [
                             {
@@ -90,6 +94,7 @@
                     },
                     {
                         "type": "Box",
+                        "direction": "row",
                         "id": "row-sara",
                         "children": [
                             {
@@ -107,6 +112,7 @@
                     },
                     {
                         "type": "Box",
+                        "direction": "row",
                         "id": "row-tomas",
                         "children": [
                             {
@@ -225,6 +231,7 @@
                         "type": "Image",
                         "id": "img-julian",
                         "src": "avatar-julian",
+                        "alt":"Imagen de Julián",
                         "shape": "circle"
                     },
                     {
@@ -267,7 +274,8 @@
                     {
                         "type": "Image",
                         "id": "video-julian",
-                        "src": "video-julian"
+                        "src": "video-julian",
+                        "alt":"Imagen de Julián"
                     },
                     {
                         "type": "Image",
