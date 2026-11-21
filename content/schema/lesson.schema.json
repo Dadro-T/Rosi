@@ -2,107 +2,169 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "lesson.schema.json",
     "title": "Lesson",
+    "$ref": "#/$defs/Lesson",
     "$defs": {
         "Id": {
             "type": "string",
             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
+        "AssetKey": {
+            "$ref": "#/$defs/Id"
+        },
+        "UserText": {
+            "type": "string",
+            "minLength": 1
+        },
         "Text": {
             "type": "object",
             "properties": {
-                "type": {
-                    "const": "Text"
-                },
-                "id": {
-                    "$ref": "#/$defs/Id"
-                },
-                "text": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "style": {
-                    "enum": [
-                        "body",
-                        "title"
-                    ]
-                }
+                "type": { "const": "Text" },
+                "id": { "$ref": "#/$defs/Id" },
+                "text": { "$ref": "#/$defs/UserText" },
+                "style": { "enum": ["body", "title"] }
             },
-            "required": [
-                "type",
-                "id",
-                "text"
-            ],
+            "required": ["type", "id", "text"],
             "additionalProperties": false
         },
         "Button": {
             "type": "object",
             "properties": {
-                "type": {
-                    "const": "Button"
-                },
-                "id": {
-                    "$ref": "#/$defs/Id"
-                },
-                "icon": {
-                    "enum": [
-                        "message",
-                        "voice",
-                        "video",
-                        "hangup"
-                    ]
-                },
-                "label": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "style": {
-                    "enum": [
-                        "normal",
-                        "danger"
-                    ]
-                }
+                "type": { "const": "Button" },
+                "id": { "$ref": "#/$defs/Id" },
+                "icon": { "enum": ["message", "voice", "video", "hangup"] },
+                "label": { "$ref": "#/$defs/UserText" },
+                "style": { "enum": ["normal", "danger"] }
             },
-            "required": [
-                "type",
-                "id"
-            ],
+            "required": ["type", "id"],
             "anyOf": [
-                {
-                    "required": [
-                        "icon"
-                    ]
-                },
-                {
-                    "required": [
-                        "label"
-                    ]
-                }
+                { "required": ["icon"] },
+                { "required": ["label"] }
             ],
             "additionalProperties": false
+        },
+        "Image": {
+            "type": "object",
+            "properties": {
+                "type": { "const": "Image" },
+                "id": { "$ref": "#/$defs/Id" },
+                "src": { "$ref": "#/$defs/AssetKey" },
+                "shape": { "enum": ["circle"] },
+                "size": { "enum": ["small"] }
+            },
+            "required": ["type", "id", "src"],
+            "additionalProperties": false
+        },
+        "Box": {
+            "type": "object",
+            "properties": {
+                "type": { "const": "Box" },
+                "id": { "$ref": "#/$defs/Id" },
+                "scroll": { "type": "boolean" },
+                "children": {
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/Component" },
+                    "minItems": 1
+                }
+            },
+            "required": ["type", "id", "children"],
+            "additionalProperties": false
+        },
+        "Component": {
+            "oneOf": [
+                { "$ref": "#/$defs/Box" },
+                { "$ref": "#/$defs/Text" },
+                { "$ref": "#/$defs/Image" },
+                { "$ref": "#/$defs/Button" }
+            ]
         },
         "Expect": {
             "type": "object",
             "properties": {
-                "tap": {
-                    "$ref": "#/$defs/Id"
-                },
-                "waitSeconds": {
-                    "type": "integer",
-                    "exclusiveMinimum": 0
-                }
+                "tap": { "$ref": "#/$defs/Id" },
+                "waitSeconds": { "type": "integer", "exclusiveMinimum": 0 }
             },
             "oneOf": [
-                {
-                    "required": [
-                        "waitSeconds"
-                    ]
-                },
-                {
-                    "required": [
-                        "tap"
-                    ]
-                }
+                { "required": ["waitSeconds"] },
+                { "required": ["tap"] }
             ],
+            "additionalProperties": false
+        },
+        "Trigger": {
+            "type": "object",
+            "properties": {
+                "afterSeconds": { "type": "integer", "exclusiveMinimum": 0 },
+                "afterWrongTaps": { "type": "integer", "exclusiveMinimum": 0 }
+            },
+            "anyOf": [
+                { "required": ["afterSeconds"] },
+                { "required": ["afterWrongTaps"] }
+            ],
+            "additionalProperties": false
+        },
+        "Card": {
+            "type": "object",
+            "properties": {
+                "image": { "$ref": "#/$defs/AssetKey" },
+                "text": { "$ref": "#/$defs/UserText" }
+            },
+            "required": ["image", "text"],
+            "additionalProperties": false
+        },
+        "Hint": {
+            "type": "object",
+            "properties": {
+                "trigger": { "$ref": "#/$defs/Trigger" },
+                "say": { "$ref": "#/$defs/UserText" },
+                "highlight": { "$ref": "#/$defs/Id" },
+                "card": { "$ref": "#/$defs/Card" }
+            },
+            "required": ["trigger"],
+            "anyOf": [
+                { "required": ["say"] },
+                { "required": ["highlight"] },
+                { "required": ["card"] }
+            ],
+            "additionalProperties": false
+        },
+        "Feedback": {
+            "type": "object",
+            "propertyNames": { "$ref": "#/$defs/Id" },
+            "additionalProperties": { "$ref": "#/$defs/UserText" }
+        },
+        "Step": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/Id" },
+                "instruction": { "$ref": "#/$defs/UserText" },
+                "screen": { "$ref": "#/$defs/Box" },
+                "expect": { "$ref": "#/$defs/Expect" },
+                "hints": {
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/Hint" }
+                },
+                "feedback": { "$ref": "#/$defs/Feedback" }
+            },
+            "required": ["id", "instruction", "screen", "expect"],
+            "additionalProperties": false
+        },
+        "Lesson": {
+            "type": "object",
+            "properties": {
+                "schemaVersion": { "const": 1 },
+                "id": { "$ref": "#/$defs/Id" },
+                "title": { "$ref": "#/$defs/UserText" },
+                "prerequisites": {
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/Id" },
+                    "uniqueItems": true
+                },
+                "steps": {
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/Step" },
+                    "minItems": 1
+                }
+            },
+            "required": ["schemaVersion", "id", "title", "steps"],
             "additionalProperties": false
         }
     }
