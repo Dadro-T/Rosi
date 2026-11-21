@@ -1,0 +1,8 @@
+{
+    "json.schemas": [
+        {
+            "fileMatch": ["content/lessons/*.json"],
+            "url": "./content/schema/lesson.schema.json"
+        }
+    ]
+}
