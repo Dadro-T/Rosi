@@ -33,7 +33,7 @@
                             {
                                 "type": "Text",
                                 "id": "name-andres",
-                                "text": "Andres"
+                                "text": "Andrés"
                             }
                         ]
                     },
@@ -102,6 +102,23 @@
                                 "type": "Text",
                                 "id": "name-sara",
                                 "text": "Sara"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "Box",
+                        "id": "row-tomas",
+                        "children": [
+                            {
+                                "type": "Image",
+                                "id": "img-tomas",
+                                "src": "avatar-tomas",
+                                "shape": "circle"
+                            },
+                            {
+                                "type": "Text",
+                                "id": "name-tomas",
+                                "text": "Tomás"
                             }
                         ]
                     }
