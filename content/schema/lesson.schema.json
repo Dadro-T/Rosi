@@ -48,6 +48,7 @@
                 "type": { "const": "Image" },
                 "id": { "$ref": "#/$defs/Id" },
                 "src": { "$ref": "#/$defs/AssetKey" },
+                "alt": {"$ref": "#/$defs/UserText"},
                 "shape": { "enum": ["circle"] },
                 "size": { "enum": ["small"] }
             },
@@ -60,6 +61,7 @@
                 "type": { "const": "Box" },
                 "id": { "$ref": "#/$defs/Id" },
                 "scroll": { "type": "boolean" },
+                "direction": {"enum": ["row", "column"]},
                 "children": {
                     "type": "array",
                     "items": { "$ref": "#/$defs/Component" },
