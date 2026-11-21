@@ -1,5 +1,4 @@
 *.class
-.vscode/
 target/
 build/
 .idea/

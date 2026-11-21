@@ -147,7 +147,7 @@
                         "afterWrongTaps": 2
                     },
                     "highlight": "row-julian",
-                    "say": "Aquí está julián. Selecciónalo."
+                    "say": "Aquí está Julián. Selecciónalo."
                 }
             ],
             "feedback": {
@@ -209,12 +209,12 @@
                     "highlight": "btn-video",
                     "card": {
                         "image": "icon-video",
-                        "text": "Busca un dibujo similar a éste"
+                        "text": "Busca un dibujo similar a este"
                     }
                 }
             ],
             "feedback": {
-                "btn-voice": "Ese es el botón de llamada de audio. Si lo presionas, Julián te escuchará pero no te podría ver. Busca el de la cámara",
+                "btn-voice": "Ese es el botón de llamada de audio. Si lo presionas, Julián te escuchará pero no te podrá ver. Busca el de la cámara.",
                 "btn-message": "Ese es el botón para enviar mensajes escritos. Busca el de la cámara.",
                 "default": "Ese no es el botón. Busca el que se ve como una cámara."
             }
@@ -231,7 +231,6 @@
                         "type": "Image",
                         "id": "img-julian",
                         "src": "avatar-julian",
-                        "alt":"Imagen de Julián",
                         "shape": "circle"
                     },
                     {
@@ -275,12 +274,13 @@
                         "type": "Image",
                         "id": "video-julian",
                         "src": "video-julian",
-                        "alt":"Imagen de Julián"
+                        "alt":"Julián en video"
                     },
                     {
                         "type": "Image",
                         "id": "self-view",
                         "src": "self-placeholder",
+                        "alt": "Así te ve Julián",
                         "size": "small"
                     }
                 ]
