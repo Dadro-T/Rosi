@@ -79,6 +79,31 @@
                 }
             ],
             "additionalProperties": false
+        },
+        "Expect": {
+            "type": "object",
+            "properties": {
+                "tap": {
+                    "$ref": "#/$defs/Id"
+                },
+                "waitSeconds": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                }
+            },
+            "oneOf": [
+                {
+                    "required": [
+                        "waitSeconds"
+                    ]
+                },
+                {
+                    "required": [
+                        "tap"
+                    ]
+                }
+            ],
+            "additionalProperties": false
         }
     }
 }

@@ -1,0 +1,5 @@
+A: { "tap": "btn-video" }
+B: { "waitSeconds": 3 }
+C: { "tap": "btn-video", "waitSeconds": 3 }
+D: { }
+E: { "tap": "Btn Video" }
