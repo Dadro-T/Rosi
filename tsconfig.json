@@ -10,5 +10,5 @@
         "verbatimModuleSyntax": true,
         "types": ["node"]
     },
-    "include": ["tools"]
+    "include": ["tools", "engine"]
 }

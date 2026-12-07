@@ -5,6 +5,7 @@ on:
     paths:
       - "content/**"
       - "tools/**"
+      - "engine/**"
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"
@@ -13,6 +14,7 @@ on:
     paths:
       - "content/**"
       - "tools/**"
+      - "engine/**"
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"

@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { checkLesson } from "./lesson-checks.ts";
-import type { Lesson } from "./lesson-types.ts";
+import type { Lesson } from "../engine/lesson-types.ts";
 
 const FILE = "video-call-start.v1.json";
 const real: Lesson = JSON.parse(

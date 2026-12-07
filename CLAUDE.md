@@ -9,8 +9,12 @@ Current goal: a family pilot (5–20 people with a helper), not a public release
 - `content/schema/lesson.schema.json`: the lesson contract (source of truth)
 - `content/lessons/<id>.v1.json`: one lesson per file
 - `content/schema/check-def.py` + `expect-cases.txt`: test one `$defs` entry by hand
-- `tools/`: TypeScript semantic validator (run directly by Node 26, no build step)
+- `engine/`: lesson logic shared by the validator and the app (pure TS, no React)
   - `lesson-types.ts`: TS mirror of the schema. **Update it when the schema changes.**
+  - `session.ts`: the state machine. `reduce(lesson, state, event)` with events
+    tap / tick / dismiss / next. A wrong tap in a wait step restarts its timer.
+  - `text.ts`: `resolveText` is the only place that picks tú or usted.
+- `tools/`: TypeScript semantic validator (run directly by Node 26, no build step)
   - `lesson-checks.ts`: one `Check` per rule. To add a rule, write a Check and add it to `allChecks`.
   - `lesson-checks.test.ts`: each test breaks a copy of the real lesson in one way.
 - `learning/`: the user's Java exercises. Don't refactor them.
