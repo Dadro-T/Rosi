@@ -9,6 +9,10 @@ Current goal: a family pilot (5–20 people with a helper), not a public release
 - `content/schema/lesson.schema.json`: the lesson contract (source of truth)
 - `content/lessons/<id>.v1.json`: one lesson per file
 - `content/schema/check-def.py` + `expect-cases.txt`: test one `$defs` entry by hand
+- `tools/`: TypeScript semantic validator (run directly by Node 26, no build step)
+  - `lesson-types.ts`: TS mirror of the schema. **Update it when the schema changes.**
+  - `lesson-checks.ts`: one `Check` per rule. To add a rule, write a Check and add it to `allChecks`.
+  - `lesson-checks.test.ts`: each test breaks a copy of the real lesson in one way.
 - `learning/`: the user's Java exercises. Don't refactor them.
 
 ## Lesson rules
@@ -36,6 +40,9 @@ Current goal: a family pilot (5–20 people with a helper), not a public release
 ```bash
 # validate all lessons (same check CI will run)
 check-jsonschema --schemafile content/schema/lesson.schema.json content/lessons/*.json
+npm run validate     # semantic checks (refs, ids, tú/usted, file names)
+npm test             # tests for the checks
+npm run typecheck    # TypeScript types (Node ignores type errors when running)
 
 # test one schema definition
 python3 content/schema/check-def.py UserText '{"tu": "Toca", "usted": "Toque"}'
