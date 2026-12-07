@@ -17,6 +17,11 @@ Current goal: a family pilot (5–20 people with a helper), not a public release
 - `tools/`: TypeScript semantic validator (run directly by Node 26, no build step)
   - `lesson-checks.ts`: one `Check` per rule. To add a rule, write a Check and add it to `allChecks`.
   - `lesson-checks.test.ts`: each test breaks a copy of the real lesson in one way.
+- `app/`: the Expo player app (SDK 58, its own package.json). Screens switch via
+  state in `App.tsx` (no router, by choice). `metro.config.js` lets it import
+  `../engine` and `../content`. Add new lessons to `app/src/lessons.ts`.
+  App-chrome text lives in `app/src/strings.ts` as tú/usted pairs.
+  Use `npx expo install <pkg>` for dependencies (SDK-compatible versions).
 - `learning/`: the user's Java exercises. Don't refactor them.
 
 ## Lesson rules
@@ -47,6 +52,10 @@ check-jsonschema --schemafile content/schema/lesson.schema.json content/lessons/
 npm run validate     # semantic checks (refs, ids, tú/usted, file names)
 npm test             # tests for the checks
 npm run typecheck    # TypeScript types (Node ignores type errors when running)
+
+# the app (from app/)
+npx expo start       # then scan the QR code with Expo Go on the phone
+npm run typecheck
 
 # test one schema definition
 python3 content/schema/check-def.py UserText '{"tu": "Toca", "usted": "Toque"}'

@@ -6,8 +6,11 @@ Lessons show simulated phone screens: nothing is really sent or called, so
 mistakes are free. Each step asks for one action, gives gentle hints if the
 learner gets stuck, and explains what a wrong button would have done.
 
-**Status:** lesson format v1 is done. The player app (Expo / React Native)
-is not started yet. Goal: a small family pilot.
+**Status:** lesson format v1, the lesson engine and a first player app
+(Expo / React Native, plain styling) are done. Goal: a small family pilot.
+
+To try the app: `cd app && npm install && npx expo start`, then scan the QR
+code with Expo Go on an Android phone.
 
 ## How a lesson works
 Each lesson (`content/lessons/<id>.v1.json`) is a list of steps:

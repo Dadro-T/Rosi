@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Lesson } from "./lesson-types.ts";
-import { activeHint, createSession, reduce, type SessionEvent, type SessionState } from "./session.ts";
+import { activeHint, createSession, reduce, resolveTap, type SessionEvent, type SessionState } from "./session.ts";
 import { resolveText } from "./text.ts";
 
 const lesson: Lesson = JSON.parse(
@@ -88,6 +88,14 @@ test("new step starts clean", () => {
         { wrongTaps: s.wrongTaps, elapsedSeconds: s.elapsedSeconds, firedHints: s.firedHints, feedback: s.feedback },
         { wrongTaps: 0, elapsedSeconds: 0, firedHints: [], feedback: null },
     );
+});
+
+test("tapping the name or photo inside a row counts as the row", () => {
+    const [pick, video] = lesson.steps;
+    assert.equal(resolveTap(pick, ["name-julian", "row-julian", "contact-list"]), "row-julian");
+    assert.equal(resolveTap(pick, ["img-sara", "row-sara", "contact-list"]), "img-sara"); // nothing special: innermost
+    assert.equal(resolveTap(video, ["btn-voice", "contact-view"]), "btn-voice"); // has its own feedback
+    assert.equal(resolveTap(video, ["contact-view"]), "contact-view"); // empty space
 });
 
 test("events that don't apply are ignored", () => {

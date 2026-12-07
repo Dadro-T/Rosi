@@ -1,0 +1,8 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    // the shared engine (../engine) imports with ".ts" extensions, like Node needs
+    "allowImportingTsExtensions": true
+  }
+}

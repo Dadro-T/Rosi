@@ -78,6 +78,18 @@ export function reduce(lesson: Lesson, state: SessionState, event: SessionEvent)
     }
 }
 
+/**
+ * Which element a tap "counts as". The app passes every id under the finger,
+ * innermost first (e.g. ["name-julian", "row-julian", "contact-list"]).
+ * The first id the step cares about wins: the expected one, or one with its own
+ * feedback. If none of them matters, the innermost id is used.
+ */
+export function resolveTap(step: Step, path: string[]): string {
+    const matters = (id: string) =>
+        ("tap" in step.expect && step.expect.tap === id) || (id !== "default" && step.feedback?.[id] !== undefined);
+    return path.find(matters) ?? path[0];
+}
+
 function freshStep(stepIndex: number): SessionState {
     return { stepIndex, status: "playing", wrongTaps: 0, elapsedSeconds: 0, firedHints: [], feedback: null };
 }
