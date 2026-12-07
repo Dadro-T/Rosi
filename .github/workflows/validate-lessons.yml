@@ -1,0 +1,31 @@
+name: Validate lessons
+
+on:
+  push:
+    paths:
+      - "content/**"
+      - ".github/workflows/validate-lessons.yml"
+  pull_request:
+    paths:
+      - "content/**"
+      - ".github/workflows/validate-lessons.yml"
+  workflow_dispatch:
+
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install check-jsonschema
+        run: pip install "check-jsonschema==0.40.*"
+
+      - name: Validate lessons against schema
+        run: |
+          check-jsonschema \
+            --schemafile content/schema/lesson.schema.json \
+            content/lessons/*.json

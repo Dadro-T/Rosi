@@ -1,14 +1,20 @@
 {
     "schemaVersion": 1,
     "id": "video-call-start",
-    "title": "Haz una videollamada",
+    "title": {
+        "tu": "Haz una videollamada",
+        "usted": "Haga una videollamada"
+    },
     "prerequisites": [
         "open-an-app"
     ],
     "steps": [
         {
             "id": "pick-contact",
-            "instruction": "Busca a Julián en tus contactos y selecciónalo.",
+            "instruction": {
+                "tu": "Busca a Julián en tus contactos y tócalo.",
+                "usted": "Busque a Julián en sus contactos y tóquelo."
+            },
             "screen": {
                 "type": "Box",
                 "id": "contact-list",
@@ -139,7 +145,10 @@
                         "afterSeconds": 8,
                         "afterWrongTaps": 1
                     },
-                    "say": "Hay más personas abajo. Desliza el dedo hacia arriba."
+                    "say": {
+                        "tu": "Hay más personas abajo. Desliza el dedo hacia arriba.",
+                        "usted": "Hay más personas abajo. Deslice el dedo hacia arriba."
+                    }
                 },
                 {
                     "trigger": {
@@ -147,16 +156,25 @@
                         "afterWrongTaps": 2
                     },
                     "highlight": "row-julian",
-                    "say": "Aquí está Julián. Selecciónalo."
+                    "say": {
+                        "tu": "Aquí está Julián. Tócalo.",
+                        "usted": "Aquí está Julián. Tóquelo."
+                    }
                 }
             ],
             "feedback": {
-                "default": "Esa no es la persona correcta. Busca a Julián."
+                "default": {
+                    "tu": "Esa no es la persona correcta. Busca a Julián.",
+                    "usted": "Esa no es la persona correcta. Busque a Julián."
+                }
             }
         },
         {
             "id": "select-btn-video",
-            "instruction": "Toca el botón de videollamada.",
+            "instruction": {
+                "tu": "Toca el botón de videollamada.",
+                "usted": "Toque el botón de videollamada."
+            },
             "screen": {
                 "type": "Box",
                 "id": "contact-view",
@@ -199,7 +217,10 @@
                         "afterSeconds": 8,
                         "afterWrongTaps": 1
                     },
-                    "say": "Busca el botón que se ve como una cámara de grabar video."
+                    "say": {
+                        "tu": "Busca el botón que se ve como una cámara de video.",
+                        "usted": "Busque el botón que se ve como una cámara de video."
+                    }
                 },
                 {
                     "trigger": {
@@ -209,19 +230,34 @@
                     "highlight": "btn-video",
                     "card": {
                         "image": "icon-video",
-                        "text": "Busca un dibujo similar a este"
+                        "text": {
+                            "tu": "Busca un dibujo parecido a este.",
+                            "usted": "Busque un dibujo parecido a este."
+                        }
                     }
                 }
             ],
             "feedback": {
-                "btn-voice": "Ese es el botón de llamada de audio. Si lo presionas, Julián te escuchará pero no te podrá ver. Busca el de la cámara.",
-                "btn-message": "Ese es el botón para enviar mensajes escritos. Busca el de la cámara.",
-                "default": "Ese no es el botón. Busca el que se ve como una cámara."
+                "btn-voice": {
+                    "tu": "Ese es el botón de llamada de audio. Julián te escucharía, pero no te vería. Busca el de la cámara.",
+                    "usted": "Ese es el botón de llamada de audio. Julián podría escucharle, pero no verle. Busque el de la cámara."
+                },
+                "btn-message": {
+                    "tu": "Ese botón es para enviar mensajes escritos. Busca el de la cámara.",
+                    "usted": "Ese botón es para enviar mensajes escritos. Busque el de la cámara."
+                },
+                "default": {
+                    "tu": "Ese no es el botón. Busca el que se ve como una cámara.",
+                    "usted": "Ese no es el botón. Busque el que se ve como una cámara."
+                }
             }
         },
         {
             "id": "wait-for-answer",
-            "instruction": "Está sonando. Espera a que Julián conteste.",
+            "instruction": {
+                "tu": "Está sonando. Espera a que Julián conteste.",
+                "usted": "Está sonando. Espere a que Julián conteste."
+            },
             "screen": {
                 "type": "Box",
                 "id": "calling-view",
@@ -255,16 +291,25 @@
                         "afterWrongTaps": 1
                     },
                     "highlight": "status",
-                    "say": "No toques nada. Solo espera, ya casi contesta."
+                    "say": {
+                        "tu": "No toques nada. Solo espera, ya casi contesta.",
+                        "usted": "No toque nada. Solo espere, ya casi contesta."
+                    }
                 }
             ],
             "feedback": {
-                "btn-hangup": "Ese botón rojo cuelga la llamada. Tranqui, no pasa nada. Vamos otra vez: esta vez, solo espera."
+                "btn-hangup": {
+                    "tu": "Ese botón rojo cuelga la llamada. No te preocupes, no pasa nada. Intentemos otra vez: esta vez, solo espera.",
+                    "usted": "Ese botón rojo cuelga la llamada. No se preocupe, no pasa nada. Intentemos otra vez: esta vez, solo espere."
+                }
             }
         },
         {
             "id": "call-connected",
-            "instruction": "¡Julián contestó! Ya lo puedes ver.",
+            "instruction": {
+                "tu": "¡Julián contestó! Ya lo puedes ver.",
+                "usted": "¡Julián contestó! Ya lo puede ver."
+            },
             "screen": {
                 "type": "Box",
                 "id": "call-view",
@@ -274,13 +319,16 @@
                         "type": "Image",
                         "id": "video-julian",
                         "src": "video-julian",
-                        "alt":"Julián en video"
+                        "alt": "Julián en video"
                     },
                     {
                         "type": "Image",
                         "id": "self-view",
                         "src": "self-placeholder",
-                        "alt": "Así te ve Julián",
+                        "alt": {
+                            "tu": "Así te ve Julián",
+                            "usted": "Así le ve Julián"
+                        },
                         "size": "small"
                     }
                 ]
