@@ -2,7 +2,7 @@
 // Each check is one named rule, so output says exactly which rule broke.
 // Assumes the lesson already passed the schema check.
 
-import type { Component, Lesson, Step, UserText } from "./lesson-types.ts";
+import type { Component, Lesson, Step, UserText } from "../engine/lesson-types.ts";
 
 export type Severity = "error" | "warning";
 
